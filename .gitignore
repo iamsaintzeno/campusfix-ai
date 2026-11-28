@@ -4,8 +4,11 @@ frontend/.env.local
 frontend/.env.*
 !frontend/.env.example
 backend/.venv/
-backend/__pycache__/
-backend/*.py[cod]
+__pycache__/
+*.py[cod]
+.pytest_cache/
 backend/campusfix.db
+backend/campusfix.db-wal
+backend/campusfix.db-shm
 frontend/node_modules/
 frontend/dist/

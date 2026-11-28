@@ -12,3 +12,4 @@ class Issue:
     summary: str
     status: str
     created_at: str
+    resolved_at: str | None = None

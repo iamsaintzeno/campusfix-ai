@@ -3,10 +3,26 @@ services:
     name: campusfix-ai-api
     runtime: python
     rootDir: backend
+    plan: free
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn main:app --workers 2 --bind 0.0.0.0:$PORT --timeout 120
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
         value: "3.12"
       - key: CORS_ORIGINS
         value: "https://your-vercel-app.vercel.app,http://localhost:5173,http://127.0.0.1:5173"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.0-flash
+      # - key: DATABASE_PATH
+      #   value: /var/data/campusfix.db
+
+    # Free instances use an ephemeral filesystem, so SQLite data resets on
+    # every deploy/restart. To persist data, upgrade the instance type and
+    # uncomment the disk block plus DATABASE_PATH above.
+    # disk:
+    #   name: campusfix-data
+    #   mountPath: /var/data
+    #   sizeGB: 1

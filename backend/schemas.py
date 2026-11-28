@@ -37,3 +37,14 @@ class IssueResponse(IssueInput):
     summary: str
     status: IssueStatus
     created_at: str
+    resolved_at: str | None = None
+
+
+class IssueStats(BaseModel):
+    total: int
+    high: int
+    medium: int
+    low: int
+    open: int
+    resolved: int
+    high_open: int
